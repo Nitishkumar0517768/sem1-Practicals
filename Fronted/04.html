@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .num{
+            margin-left: 5rem;
+            margin-top: 5rem;
+            width: 50px;
+            padding: 30px;
+            font-size: 3rem;
+        }
+        button{
+            font-size: 2rem;
+            padding: 0.5rem;
+        }
+        .inc{
+            margin-left: 5rem;
+        }
+        .dec{
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="num">0</div>
+    <button class="inc">+</button>
+    <button class="dec">-</button>
+
+
+<script>
+    let num = document.querySelector('.num');
+    let incBtn = document.querySelector('.inc');
+    let decBtn = document.querySelector('.dec');
+
+    let score = 0;
+
+    function saveData(){
+        localStorage.setItem('score1', score);
+    }
+
+    function loadData(){
+        let data = localStorage.getItem('score1');
+        
+        if(data !== null){
+            score = Number(data);   
+            num.textContent = score;
+        }
+    }
+
+    incBtn.addEventListener('click', () => {
+        score++;
+        num.textContent = score;
+        saveData();
+    })
+
+    decBtn.addEventListener('click', () => {
+        score--;
+        num.textContent = score;
+        saveData();
+    })
+
+    loadData();
+
+</script>
+</body>
+</html>
